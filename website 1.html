@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBRIQ</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #e0e0e0;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        .container { width: 90%; max-width: 1200px; margin: auto; }
+        
+        header { background: #333; color: #fff; padding: 1rem 0; position: sticky; top: 0; z-index: 1000; }
+        header .container { display: flex; flex-direction: column; align-items: center; }
+        .logo { font-size: 2rem; font-weight: bold; color: #f39c12; }
+        nav ul { list-style: none; display: flex; gap: 20px; }
+        nav ul li a { color: #fff; text-decoration: none; font-weight: bold; }
+        nav ul li a:hover { color: #f39c12; }
+
+        .hero {
+            background: url('https://source.unsplash.com/1600x600/?technology,abstract') no-repeat center/cover;
+            color: #fff; height: 80vh;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ""; position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%; background: rgba(243, 156, 18, 0.2);
+            animation: slide 3s infinite linear;
+        }
+        @keyframes slide { 0% { left: -100%; } 50% { left: 0; } 100% { left: 100%; } }
+        .hero h2 { font-size: 2.5rem; z-index: 1; }
+        .btn { padding: 10px 20px; background: #f39c12; color: #fff; border-radius: 5px; text-decoration: none; font-weight: bold; }
+        .btn:hover { background: #d35400; }
+
+        section { padding: 3rem 0; }
+        .section-title { text-align: center; margin-bottom: 2rem; }
+        .cards { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+        .card { background: #fff; padding: 1.5rem; border-radius: 10px; flex: 1; min-width: 250px; max-width: 300px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+
+        footer { text-align: center; padding: 1rem; background: #333; color: #fff; margin-top: 2rem; }
+
+        /* Fade-in animation */
+        .hidden { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .show { opacity: 1; transform: translateY(0); }
+
+        /* Tombol ke atas */
+        #backToTop {
+            position: fixed; bottom: 20px; right: 20px; background: #f39c12; color: white;
+            padding: 10px 15px; border-radius: 50%; border: none; display: none;
+            cursor: pointer; font-size: 18px;
+        }
+        #backToTop:hover { background: #d35400; }
+
+        @media(max-width: 768px) {
+            nav ul { flex-direction: column; }
+            .hero h2 { font-size: 2rem; }
+            .cards { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1 class="logo">WEBRIQ</h1>
+            <nav>
+                <ul>
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#tentang">Tentang</a></li>
+                    <li><a href="#layanan">Layanan</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+        <div>
+            <h2>Selamat Datang di Website abal-abal</h2>
+            <p>Kami menghadirkan desain elegan, responsif, dan mudah digunakan.</p>
+            <a href="#layanan" class="btn">Pelajari Lebih Lanjut</a>
+        </div>
+    </section>
+
+    <!-- Tentang -->
+    <section id="tentang" class="hidden">
+        <div class="container">
+            <h2 class="section-title">Tentang Kami</h2>
+            <p>WEBRIQ hanya untuk mencoba web
+              .</p>
+        </div>
+    </section>
+
+    <!-- Layanan -->
+    <section id="layanan" class="services hidden">
+        <div class="container">
+            <h2 class="section-title">Layanan Kami</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Desain Web</h3>
+                    <p>Membuat tampilan website yang menarik dan profesional.</p>
+                </div>
+                <div class="card">
+                    <h3>Pengembangan</h3>
+                    <p>Membangun website yang cepat, aman, dan responsif.</p>
+                </div>
+                <div class="card">
+                    <h3>SEO</h3>
+                    <p>Meningkatkan peringkat website di mesin pencari.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="hidden">
+        <div class="container">
+            <h2 class="section-title">Kontak Kami</h2>
+            <p>Email: info@webriq.com</p>
+            <p>Telepon: 087888593635</p>
+            <p>Alamat: Jl. Contoh No. 123, Indonesia</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 WEBRIQ. All rights reserved.</p>
+    </footer>
+
+    <!-- Tombol ke atas -->
+    <button id="backToTop">↑</button>
+
+    <script>
+        // Scroll Reveal Animation
+        const hiddenElements = document.querySelectorAll('.hidden');
+        window.addEventListener('scroll', () => {
+            hiddenElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 50) {
+                    el.classList.add('show');
+                }
+            });
+        });
+
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.style.display = 'block';
+            } else {
+                backToTopBtn.style.display = 'none';
+            }
+        });
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
